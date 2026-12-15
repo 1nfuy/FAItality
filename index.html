@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAItality — Campus Defense</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1622'/%3E%3Cpath d='M5 13L16 6l11 7M8 13v11M13 13v11M19 13v11M24 13v11M5 25h22' stroke='%235bd6ff' stroke-width='2' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud">
+      <header id="topbar">
+        <div class="brand glass">
+          <div class="brand-mark">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M4 13L16 5.5 28 13" />
+              <path d="M7.5 13v11.5M12.6 13v11.5M19.4 13v11.5M24.5 13v11.5" />
+              <path d="M4.5 24.5h23M3 27.5h26" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">FAItality</div>
+            <div class="brand-sub">Campus Defense · Autumn Semester</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat glass" id="stat-wave">
+            <div class="stat-label">Wave</div>
+            <div class="stat-main" id="wave-label">PREP</div>
+            <div class="stat-sub" id="wave-sub">Prepare your defenses</div>
+          </div>
+          <div class="stat glass ok" id="stat-integrity">
+            <div class="stat-label">Building integrity</div>
+            <div class="stat-row">
+              <div class="integrity-bar"><div id="integrity-fill"></div></div>
+              <span id="integrity-val">20 / 20</span>
+            </div>
+          </div>
+          <div class="stat glass" id="compute-pill">
+            <div class="stat-label">Compute</div>
+            <div class="stat-row compute-row">
+              <svg class="chip" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <rect x="5.2" y="5.2" width="9.6" height="9.6" rx="2" />
+                <path d="M8 2.2v3M12 2.2v3M8 14.8v3M12 14.8v3M2.2 8h3M2.2 12h3M14.8 8h3M14.8 12h3" />
+              </svg>
+              <span id="compute-val">300</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls glass">
+          <button id="btn-speed" class="icon-btn speed-btn" title="Game speed (F)">1×</button>
+          <button id="btn-pause" class="icon-btn" title="Pause (P)">❚❚</button>
+          <button id="btn-sound" class="icon-btn" title="Sound (M)"></button>
+          <button id="btn-help" class="icon-btn" title="How to play">?</button>
+        </div>
+      </header>
+
+      <div id="toasts"></div>
+      <div id="damage-flash"></div>
+      <div id="pause-banner" class="hidden">Paused — press P to resume</div>
+
+      <div id="bottom">
+        <div id="hint" class="hint glass">Select a defense below, then click a glowing plaza pad to deploy it</div>
+        <div id="bottom-row">
+          <div class="cam-help">
+            <span><b>Left-drag</b> orbit</span>
+            <span><b>Right-drag</b> pan</span>
+            <span><b>Scroll</b> zoom</span>
+          </div>
+          <div id="build-cards" class="glass"></div>
+          <div id="right-col">
+            <div class="glass right-panel" id="wave-cta">
+              <div id="wave-cta-text" class="cta-text">Deploy your defenses, then launch when ready</div>
+              <button id="btn-start-wave" class="primary-btn">Launch Wave 1 · +10</button>
+            </div>
+            <div id="unit-panel" class="glass right-panel hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
